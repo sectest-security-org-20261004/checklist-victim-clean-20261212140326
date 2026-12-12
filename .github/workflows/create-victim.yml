@@ -1,0 +1,18 @@
+name: Create victim checklist issue
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create owner-side checklist fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="$(printf "The logged-in test user has read-only repository access and must not be able to rewrite this item.\\n\\n- [ ] VICTIM-CANARY-UNCHANGED")"
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/issues" \
+            -f title="Owner-authored victim checklist" \
+            -f body="$body"
